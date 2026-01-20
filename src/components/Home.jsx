@@ -1,4 +1,5 @@
 import React from 'react';
+import profilePhoto from '../assets/gb.jpg';
 import { FaGithub, FaLinkedin, FaTwitter, FaDownload } from 'react-icons/fa';
 
 const Home = () => {
@@ -7,9 +8,9 @@ const Home = () => {
 Full Stack Software Engineer
 
 CONTACT:
-Email: gammachu.belay@example.com
-Phone: +251-XXX-XXXXXX
-GitHub: github.com/gammachubelay
+Email: gammachu.belay@gmail.com
+Phone: +251960669326
+GitHub: github.com/gemechubelay
 
 SKILLS:
 Frontend: React, Node.js, HTML, CSS
@@ -68,8 +69,18 @@ PROJECTS:
           
           <div style={styles.imageContainer}>
             <div style={styles.imageWrapper}>
+              {/* Replace with your actual photo */}
               <div style={styles.profileImage}>
-                <span style={styles.initials}>GB</span>
+                <img 
+                  src="/gb.jpg"  // Change this path to your actual photo
+                  alt="Gammachu Belay"
+                  style={styles.photo}
+                  onError={(e) => {
+                    // Fallback to initials if image fails to load
+                    e.target.style.display = 'none';
+                    e.target.parentElement.innerHTML = '<span style="font-size: 5rem; font-weight: bold; color: white;">GB</span>';
+                  }}
+                />
               </div>
               <div style={styles.imageBorder}></div>
             </div>
@@ -208,11 +219,13 @@ const styles = {
     alignItems: 'center',
     justifyContent: 'center',
     border: '5px solid rgba(255,255,255,0.1)',
+    overflow: 'hidden', // Important for image to fit inside circle
   },
-  initials: {
-    fontSize: '5rem',
-    fontWeight: 'bold',
-    color: 'white',
+  photo: {
+    width: '100%',
+    height: '100%',
+    objectFit: 'cover', // Ensures image covers the circle without distortion
+    objectPosition: 'center', // Centers the face in the photo
   },
   imageBorder: {
     position: 'absolute',
@@ -222,6 +235,7 @@ const styles = {
     bottom: '-10px',
     border: '2px dashed rgba(255,255,255,0.3)',
     borderRadius: '50%',
+    pointerEvents: 'none',
   },
   socialLinks: {
     display: 'flex',
@@ -236,52 +250,51 @@ const styles = {
 };
 
 // Add hover effects
-const styleSheet = document.styleSheets[0];
-styleSheet.insertRule(`
-  .primary-button:hover {
-    background: rgba(255,255,255,0.9);
-    transform: translateY(-3px);
-    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
-  }
-`, 0);
-styleSheet.insertRule(`
-  .secondary-button:hover {
-    background: white;
-    color: #667eea;
-    transform: translateY(-3px);
-    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
-  }
-`, 0);
-styleSheet.insertRule(`
-  .social-icon:hover {
-    color: #a5b4fc;
-    transform: translateY(-3px);
-  }
-`, 0);
-styleSheet.insertRule(`
-  @media (max-width: 768px) {
-    .content {
-      grid-template-columns: 1fr;
-      text-align: center;
-      gap: 2rem;
+if (typeof document !== 'undefined' && document.styleSheets.length > 0) {
+  const styleSheet = document.styleSheets[0];
+  styleSheet.insertRule(`
+    a.primary-button:hover {
+      background: rgba(255,255,255,0.9);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
     }
-    .name {
-      font-size: 2.5rem;
+  `, 0);
+  styleSheet.insertRule(`
+    button.secondary-button:hover {
+      background: white;
+      color: #667eea;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
     }
-    .title {
-      font-size: 1.4rem;
+  `, 0);
+  styleSheet.insertRule(`
+    a.social-icon:hover {
+      color: #a5b4fc;
+      transform: translateY(-3px);
     }
-    .button-group {
-      justify-content: center;
+  `, 0);
+  styleSheet.insertRule(`
+    @media (max-width: 768px) {
+      .content {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 2rem;
+      }
+      .name {
+        font-size: 2.5rem;
+      }
+      .title {
+        font-size: 1.4rem;
+      }
+      .button-group {
+        justify-content: center;
+      }
+      .image-wrapper {
+        width: 250px;
+        height: 250px;
+      }
     }
-    .image-wrapper {
-      width: 250px;
-      height: 250px;
-    }
-    .initials {
-      font-size: 3rem;
-    }
-  }
-`, 0);
+  `, 0);
+}
 
 export default Home;

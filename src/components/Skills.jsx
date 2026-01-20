@@ -1,5 +1,5 @@
 import React from 'react';
-import { FaReact, FaNodeJs, FaLaravel, FaPhp, FaDatabase, FaMobile } from 'react-icons/fa';
+import { FaReact, FaLaravel, FaDatabase, FaMobile } from 'react-icons/fa';
 
 const Skills = () => {
   const skillsData = [

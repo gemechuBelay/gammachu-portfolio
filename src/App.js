@@ -12,7 +12,34 @@ try {
 try {
   Home = require('./components/Home').default;
 } catch (e) {
-  Home = () => <section id="home"><h1>Home Section</h1></section>;
+  Home = () => (
+    <section id="home">
+      <div style={{ display: 'flex', alignItems: 'center', gap: '40px', padding: '40px' }}>
+        <div style={{ flex: 1 }}>
+          <h1>Gammachu Belay</h1>
+          <h2>Full Stack Software Engineer</h2>
+          <p>I build exceptional digital experiences that are fast, accessible, visually appealing, and responsive.</p>
+          <p>Specializing in React, Node.js, Laravel, Flutter, and modern databases.</p>
+          <button style={{ marginRight: '10px', padding: '10px 20px' }}>Get In Touch</button>
+          <button style={{ padding: '10px 20px' }}>Download CV</button>
+        </div>
+        <div style={{ flexShrink: 0 }}>
+          {/* Add your photo here */}
+          <img 
+            src="/gb.jpg"  // Change this to your actual image path
+            alt="Gammachu Belay" 
+            style={{ 
+              width: '200px', 
+              height: '200px', 
+              borderRadius: '50%', 
+              objectFit: 'cover', 
+              border: '4px solid #333' 
+            }} 
+          />
+        </div>
+      </div>
+    </section>
+  );
 }
 
 try {
